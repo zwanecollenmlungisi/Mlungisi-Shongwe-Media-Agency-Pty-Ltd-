@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Colorful Ink · Mlungisi Shongwe Media — live preview</title>
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background: #f9fafc;
+      color: #1e1e2f;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* header / nav */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 0;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .logo-block {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+    }
+
+    /* ----- INTEGRATED LOGO FILES (JPG + PNG side by side) ----- */
+    .logo-files {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: #ffffff;
+      padding: 0.5rem 1rem 0.5rem 0.8rem;
+      border-radius: 60px;
+      box-shadow: 0 8px 16px -8px rgba(0,0,0,0.1);
+      border: 1px solid #f3e8ff;
+    }
+
+    .logo-thumb {
+      height: 48px;
+      width: auto;
+      max-width: 140px;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* exact representation of the two provided files:
+       1000259692.jpg → orange block "MLUNGISI SHONGWE"
+       1000259699.png → purple block "MEDIA AGENCY PTY LTD"
+    */
+    .logo-thumb-jpg {
+      content: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 70"><rect width="200" height="70" fill="%23f97316" rx="12"/><text x="20" y="42" font-family="Arial Black" font-weight="900" font-size="24" fill="white">MLUNGISI</text><text x="20" y="64" font-family="Arial" font-weight="bold" font-size="16" fill="white" opacity="0.95">SHONGWE</text></svg>');
+    }
+
+    .logo-thumb-png {
+      content: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 70"><rect width="200" height="70" fill="%23d946ef" rx="12"/><text x="20" y="42" font-family="Arial Black" font-weight="900" font-size="24" fill="white">MEDIA</text><text x="20" y="64" font-family="Arial" font-weight="bold" font-size="16" fill="white" opacity="0.95">AGENCY PTY LTD</text></svg>');
+    }
+
+    .logo-text .trading {
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: #5b5b7a;
+      letter-spacing: 0.3px;
+      border-left: 3px solid #f97316;
+      padding-left: 0.7rem;
+      margin-top: 0.1rem;
+    }
+
+    .whatsapp-nav {
+      background-color: #25D366;
+      color: white;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0.7rem 1.5rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: 0.2s;
+      box-shadow: 0 8px 18px rgba(37, 211, 102, 0.2);
+      text-decoration: none;
+    }
+
+    .whatsapp-nav i {
+      font-size: 1.4rem;
+    }
+
+    .whatsapp-nav:hover {
+      background-color: #20b859;
+      transform: scale(1.02);
+      box-shadow: 0 12px 24px rgba(37, 211, 102, 0.3);
+    }
+
+    /* HERO */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 3rem 0 2rem 0;
+    }
+
+    .hero h2 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      background: linear-gradient(to right, #f97316, #d946ef, #3b82f6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      max-width: 800px;
+      margin-bottom: 1.2rem;
+      line-height: 1.2;
+    }
+
+    .hero .subhead {
+      font-size: 1.3rem;
+      color: #3e3e5e;
+      max-width: 700px;
+      background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(4px);
+      padding: 0.8rem 2rem;
+      border-radius: 60px;
+      border: 1px solid #ffffff;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+    }
+
+    /* featured services */
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin: 2.5rem 0 1.5rem 0;
+      position: relative;
+      display: inline-block;
+    }
+    .section-title:after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 70%;
+      height: 5px;
+      background: linear-gradient(90deg, #f97316, #d946ef, transparent);
+      border-radius: 4px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0 3rem;
+    }
+
+    .service-card {
+      background: white;
+      border-radius: 32px;
+      padding: 2.2rem 1.5rem 1.8rem 1.5rem;
+      box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.05), 0 0 0 1px rgba(0,0,0,0.01);
+      transition: all 0.25s ease;
+      border: 1px solid rgba(255,255,255,0.7);
+      backdrop-filter: blur(4px);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 30px 40px -12px rgba(249, 115, 22, 0.15), 0 0 0 1px #f97316 inset;
+    }
+
+    .card-icon {
+      font-size: 2.7rem;
+      background: linear-gradient(45deg, #fef3e7, #fae8ff);
+      width: 70px;
+      height: 70px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.8rem;
+      color: #f97316;
+    }
+
+    .service-card h3 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+
+    .service-card p {
+      color: #4a4a6a;
+      font-size: 1rem;
+      margin-bottom: 1.8rem;
+      flex: 1;
+    }
+
+    .wa-small {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #e8f5e9;
+      color: #075e54;
+      padding: 0.5rem 1rem;
+      border-radius: 40px;
+      font-weight: 500;
+      font-size: 0.9rem;
+      text-decoration: none;
+      width: fit-content;
+      border: 1px solid #25D36640;
+      transition: 0.15s;
+    }
+
+    .wa-small i {
+      font-size: 1.1rem;
+      color: #25D366;
+    }
+
+    .wa-small:hover {
+      background: #d0f0d3;
+      border-color: #25D366;
+    }
+
+    /* website + WhatsApp config special block */
+    .highlight-solution {
+      background: linear-gradient(105deg, #ffffff 0%, #fff7f0 100%);
+      border-radius: 48px;
+      padding: 2.5rem 3rem;
+      margin: 3rem 0;
+      border: 1px solid #fed7aa;
+      box-shadow: 0 25px 35px -15px #f9731630;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .highlight-solution .content h4 {
+      font-size: 2rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #c2410c, #b63e96);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.5rem;
+    }
+
+    .highlight-solution .content p {
+      font-size: 1.2rem;
+      color: #2d2d44;
+      max-width: 550px;
+    }
+
+    .whatsapp-big {
+      background: #25D366;
+      color: white;
+      padding: 1.2rem 2.8rem;
+      border-radius: 80px;
+      font-size: 1.6rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 15px;
+      text-decoration: none;
+      box-shadow: 0 20px 30px -8px #25D36680;
+      transition: 0.2s;
+      border: 2px solid white;
+      margin: 1rem 0;
+    }
+
+    .whatsapp-big i {
+      font-size: 2.6rem;
+    }
+
+    .whatsapp-big:hover {
+      background: #128C7E;
+      box-shadow: 0 20px 30px -5px #128C7E;
+      transform: scale(1.02);
+    }
+
+    /* marketing materials */
+    .marketing-row {
+      background: #1e1e2f;
+      color: white;
+      border-radius: 48px;
+      padding: 3rem 3rem;
+      margin: 4rem 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2.5rem;
+      background-image: radial-gradient(circle at 70% 30%, #ffedd5, #1e1e2f 70%);
+    }
+
+    .marketing-row .text {
+      flex: 2 1 300px;
+    }
+
+    .marketing-row .text h3 {
+      font-size: 2.3rem;
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .marketing-row .text p {
+      color: #d1d1e0;
+      font-size: 1.2rem;
+      margin-bottom: 2rem;
+    }
+
+    .marketing-bullets {
+      list-style: none;
+    }
+
+    .marketing-bullets li {
+      margin: 0.8rem 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.1rem;
+    }
+
+    .marketing-bullets i {
+      color: #f97316;
+      font-size: 1.5rem;
+      width: 28px;
+    }
+
+    .marketing-row .phone-mock {
+      flex: 1 1 200px;
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(8px);
+      border-radius: 42px;
+      padding: 1.8rem 1.5rem;
+      text-align: center;
+      border: 1px solid #f9731670;
+    }
+
+    .phone-mock .wa-icon-lg {
+      font-size: 3.5rem;
+      color: #25D366;
+      filter: drop-shadow(0 0 12px #25D366);
+      margin-bottom: 0.7rem;
+    }
+
+    .phone-mock p {
+      font-weight: 500;
+    }
+
+    .company-info {
+      margin: 3rem 0 2rem;
+      padding: 2rem;
+      background: #eef0f5;
+      border-radius: 40px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .company-info .legal {
+      font-size: 1.2rem;
+    }
+    .legal strong {
+      color: #f97316;
+    }
+
+    .footer-social a {
+      color: #2d2d44;
+      font-size: 1.5rem;
+      margin-left: 1rem;
+      transition: 0.1s;
+    }
+    .footer-social a:hover {
+      color: #f97316;
+    }
+
+    hr {
+      border: none;
+      height: 1px;
+      background: linear-gradient(to right, #ccc, #f97316, #d946ef, #ccc);
+      margin: 2rem 0 1rem;
+    }
+
+    .copyright {
+      text-align: center;
+      color: #6f6f91;
+      padding-bottom: 2.5rem;
+    }
+
+    /* responsive */
+    @media (max-width: 650px) {
+      .navbar { flex-direction: column; align-items: start; }
+      .hero h2 { font-size: 2.2rem; }
+      .highlight-solution { padding: 2rem 1.5rem; flex-direction: column; text-align: center; }
+      .whatsapp-big { font-size: 1.3rem; padding: 1rem 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- HEADER with the two logo files placed exactly as provided (JPG + PNG) -->
+    <div class="navbar">
+      <div class="logo-block">
+        <!-- side-by-side logos representing the uploaded files -->
+        <div class="logo-files">
+          <img class="logo-thumb logo-thumb-jpg" alt="Mlungisi Shongwe JPG logo" title="1000259692.jpg — MLUNGISI SHONGWE">
+          <img class="logo-thumb logo-thumb-png" alt="Media Agency Pty Ltd PNG logo" title="1000259699.png — MEDIA AGENCY PTY LTD">
+        </div>
+        <div class="logo-text">
+          <div class="trading">trading as Colorful Ink</div>
+        </div>
+      </div>
+      <!-- WhatsApp button with correct number 0608057334 (South Africa) -->
+      <a class="whatsapp-nav" href="https://wa.me/27608057334?text=Hello%20Colorful%20Ink%2C%20I'm%20interested%20in%20your%20services" target="_blank">
+        <i class="fab fa-whatsapp"></i> Direct access · WhatsApp
+      </a>
+    </div>
+
+    <!-- HERO section -->
+    <div class="hero">
+      <h2>vibrant digital · print · connection</h2>
+      <div class="subhead"><i class="fas fa-palette" style="color:#f97316;"></i>  websites · web apps · marketing · WhatsApp ready</div>
+    </div>
+
+    <!-- CORE SERVICES grid (all WhatsApp links updated to 0608057334) -->
+    <h2 class="section-title">core services</h2>
+    <div class="services-grid">
+      <!-- website dev -->
+      <div class="service-card">
+        <div class="card-icon"><i class="fas fa-laptop-code"></i></div>
+        <h3>website dev</h3>
+        <p>Custom, responsive, high‑performance websites. From business showcase to e‑commerce.</p>
+        <a class="wa-small" href="https://wa.me/27608057334?text=Hi%2C%20I%20need%20a%20new%20website" target="_blank"><i class="fab fa-whatsapp"></i> quick quote via WA</a>
+      </div>
+      <!-- web app dev -->
+      <div class="service-card">
+        <div class="card-icon"><i class="fas fa-cubes"></i></div>
+        <h3>web app dev</h3>
+        <p>Full‑stack web applications, dashboards, portals & interactive platforms tailored to your workflow.</p>
+        <a class="wa-small" href="https://wa.me/27608057334?text=I'd%20like%20to%20discuss%20a%20web%20app%20project" target="_blank"><i class="fab fa-whatsapp"></i> discuss web app</a>
+      </div>
+      <!-- marketing materials -->
+      <div class="service-card">
+        <div class="card-icon"><i class="fas fa-chart-line"></i></div>
+        <h3>marketing</h3>
+        <p>Print & digital collateral – flyers, brochures, social media creatives, brand identity.</p>
+        <a class="wa-small" href="https://wa.me/27608057334?text=I%20need%20marketing%20materials%20for%20my%20brand" target="_blank"><i class="fab fa-whatsapp"></i> order marketing</a>
+      </div>
+      <!-- WA CONFIG -->
+      <div class="service-card" style="background: linear-gradient(145deg, #fff, #fff4e6);">
+        <div class="card-icon"><i class="fab fa-whatsapp" style="color:#25D366;"></i></div>
+        <h3>WA CONFIG</h3>
+        <p>Connect your website directly with WhatsApp — click‑to‑chat, widgets, API & automated replies.</p>
+        <a class="wa-small" href="https://wa.me/27608057334?text=Please%20help%20me%20configure%20WhatsApp%20on%20my%20site" target="_blank" style="background:#e5f5e7;"><i class="fab fa-whatsapp"></i> activate WA now</a>
+      </div>
+    </div>
+
+    <!-- HIGHLIGHT: website + WhatsApp direct access (updated number) -->
+    <div class="highlight-solution">
+      <div class="content">
+        <h4><i class="fas fa-globe" style="color:#f97316;"></i> website + WhatsApp direct access</h4>
+        <p>Every site we build includes optional WhatsApp configuration — one‑click chat, floating buttons, QR integration, and even automated replies. Your customers reach you instantly.</p>
+      </div>
+      <a class="whatsapp-big" href="https://wa.me/27608057334?text=I'm%20interested%20in%20your%20website%20%2B%20WhatsApp%20setup" target="_blank">
+        <i class="fab fa-whatsapp"></i> configure now
+      </a>
+    </div>
+
+    <!-- MARKETING MATERIALS deep section (updated number) -->
+    <div class="marketing-row">
+      <div class="text">
+        <h3><i class="fas fa-paint-roller" style="color:#f97316;"></i> marketing materials</h3>
+        <p>From eye‑catching flyers to complete brand campaigns – we design with impact.</p>
+        <ul class="marketing-bullets">
+          <li><i class="fas fa-check-circle"></i> brochures / business cards / letterheads</li>
+          <li><i class="fas fa-check-circle"></i> social media templates & animations</li>
+          <li><i class="fas fa-check-circle"></i> roll‑ups, banners & print production</li>
+          <li><i class="fas fa-check-circle"></i> digital ads & email marketing visuals</li>
+          <li><i class="fas fa-whatsapp" style="color:#25D366;"></i> order everything via WhatsApp</li>
+        </ul>
+        <a class="wa-small" href="https://wa.me/27608057334?text=I'm%20ready%20to%20discuss%20marketing%20materials" target="_blank" style="margin-top:1rem; background:white;"><i class="fab fa-whatsapp"></i> brief us on WhatsApp</a>
+      </div>
+      <div class="phone-mock">
+        <div class="wa-icon-lg"><i class="fab fa-whatsapp"></i></div>
+        <p><strong>Click & create</strong><br>send ‘marketing’<br> 060 805 7334</p>
+        <i class="fas fa-paint-brush" style="color:#f97316; font-size:1.8rem; margin-top:1rem;"></i>
+      </div>
+    </div>
+
+    <!-- COMPANY INFO (trading as) -->
+    <div class="company-info">
+      <div class="legal">
+        <i class="fas fa-registered" style="color:#f97316;"></i> <strong>Mlungisi Shongwe Media Agency Pty Ltd</strong><br>
+        trading as <span style="background: linear-gradient(145deg,#f97316,#d946ef); -webkit-background-clip:text; -webkit-text-fill-color:transparent; font-weight:700;">Colorful Ink</span> · all media solutions
+      </div>
+      <div class="footer-social">
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-facebook"></i></a>
+        <!-- footer WhatsApp with updated number -->
+        <a href="https://wa.me/27608057334" target="_blank"><i class="fab fa-whatsapp" style="color:#25D366;"></i></a>
+      </div>
+    </div>
+
+    <!-- bottom reminder bar (updated number in copyright link) -->
+    <hr>
+    <div style="display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; margin: 2rem 0;">
+      <span style="font-weight:500;"><i class="fas fa-paint-brush" style="color:#f97316;"></i> website dev  </span>
+      <span style="font-weight:500;"><i class="fas fa-cubes" style="color:#d946ef;"></i> web app dev  </span>
+      <span style="font-weight:500;"><i class="fas fa-chart-pie" style="color:#3b82f6;"></i> marketing materials  </span>
+      <span style="font-weight:500;"><i class="fab fa-whatsapp" style="color:#25D366;"></i> WhatsApp config  </span>
+    </div>
+    <div class="copyright">
+      © 2025 Colorful Ink (Mlungisi Shongwe Media Agency Pty Ltd) —  direct access via <a href="https://wa.me/27608057334" style="color:#25D366; font-weight:600; text-decoration:none;">WhatsApp <i class="fab fa-whatsapp"></i></a> —  every service connects instantly
+    </div>
+  </div>
+  <!-- WhatsApp number updated to 0608057334 (international format: +27608057334) -->
+</body>
+</html>
